@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction</title>
+</head>
+<body>
+    <h2>Loan Sanctioning Form</h2>
+    <form method="POST" action="/predict_form">
+        Gender: <select name="Gender">
+            <option>Male</option>
+            <option>Female</option>
+        </select><br><br>
+
+        Married: <select name="Married">
+            <option>Yes</option>
+            <option>No</option>
+        </select><br><br>
+
+        Dependents: <input type="text" name="Dependents"><br><br>
+
+        Education: <select name="Education">
+            <option>Graduate</option>
+            <option>Not Graduate</option>
+        </select><br><br>
+
+        Self Employed: <select name="Self_Employed">
+            <option>Yes</option>
+            <option>No</option>
+        </select><br><br>
+
+        Applicant Income: <input type="number" name="ApplicantIncome"><br><br>
+        Coapplicant Income: <input type="number" name="CoapplicantIncome"><br><br>
+        Loan Amount: <input type="number" name="LoanAmount"><br><br>
+        Loan Term: <input type="number" name="Loan_Amount_Term"><br><br>
+
+        Credit History: <select name="Credit_History">
+            <option value="1.0">Good (1.0)</option>
+            <option value="0.0">Bad (0.0)</option>
+        </select><br><br>
+
+        Property Area: <select name="Property_Area">
+            <option>Urban</option>
+            <option>Semiurban</option>
+            <option>Rural</option>
+        </select><br><br>
+
+        <button type="submit">Check Loan Eligibility</button>
+    </form>
+
+    {% if result %}
+        <h3>Prediction: {{ result }}</h3>
+    {% endif %}
+</body>
+</html>
